@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Xiaomi Redmi Note 6 Pro (tulip), LineageOS 24.0 (Android 17).
+  Put this file into <lineage-24.0>/.repo/local_manifests/.
+
+  Device trees are local forks of sundrams-playground (branch a17) with
+  lineage-24.0 fixes: lineage_tulip product, super without cust (dual boot
+  with postmarketOS). See README.md.
+-->
+<manifest>
+  <!-- Local forks; switch the fetch URL once they are pushed somewhere -->
+  <remote name="tulip-local"
+          fetch="file:///home/threekz/Projects/Android/tulip/repos"
+          revision="refs/heads/lineage-24.0" />
+
+  <remote name="sundrams"
+          fetch="https://github.com/sundrams-playground"
+          revision="refs/heads/a17" />
+
+  <remote name="los"
+          fetch="https://github.com/LineageOS"
+          revision="refs/heads/lineage-24.0" />
+
+  <!-- Device -->
+  <project path="device/xiaomi/tulip" name="device_xiaomi_tulip" remote="tulip-local" />
+  <project path="device/xiaomi/bouquet-common" name="device_xiaomi_bouquet-common" remote="tulip-local" />
+
+  <!-- Vendor (proprietary blobs) -->
+  <project path="vendor/xiaomi/tulip" name="vendor_xiaomi_tulip" remote="sundrams" clone-depth="1" />
+  <project path="vendor/xiaomi/bouquet-common" name="vendor_xiaomi_bouquet-common" remote="sundrams" clone-depth="1" />
+
+  <!-- Kernel 4.19 (has arch/arm64/configs/vendor/tulip-perf_defconfig) -->
+  <project path="kernel/xiaomi/sdm660" name="android_kernel_xiaomi_sdm660_southwest-ng" remote="sundrams" revision="refs/heads/san" clone-depth="1" />
+
+  <!-- Hardware -->
+  <project path="hardware/xiaomi" name="android_hardware_xiaomi" remote="los" />
+</manifest>
