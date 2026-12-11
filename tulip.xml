@@ -29,8 +29,19 @@
   <project path="vendor/xiaomi/tulip" name="vendor_xiaomi_tulip" remote="sundrams" clone-depth="1" />
   <project path="vendor/xiaomi/bouquet-common" name="vendor_xiaomi_bouquet-common" remote="sundrams" clone-depth="1" />
 
-  <!-- Kernel 4.19 (has arch/arm64/configs/vendor/tulip-perf_defconfig) -->
-  <project path="kernel/xiaomi/sdm660" name="android_kernel_xiaomi_sdm660_southwest-ng" remote="sundrams" revision="refs/heads/san" clone-depth="1" />
+  <!-- Kernel 4.19 (has arch/arm64/configs/vendor/tulip-perf_defconfig),
+       fork of sundrams-playground (branch san) with warning fixes -->
+  <project path="kernel/xiaomi/sdm660" name="android_kernel_xiaomi_sdm660_southwest-ng" remote="any444v" clone-depth="1" />
+
+  <!-- Newer clang for the kernel (r639965, clang 24), see
+       TARGET_KERNEL_CLANG_PATH in bouquet-common. A second checkout of the
+       AOSP clang prebuilts: its git objects are shared with
+       prebuilts/clang/host/linux-x86. The .find-ignore link keeps Soong from
+       reading its Android.bp files, which would duplicate the modules of the
+       main checkout. -->
+  <project path="prebuilts/clang-kernel/host/linux-x86" name="platform/prebuilts/clang/host/linux-x86" remote="aosp" revision="refs/heads/main-kernel-2027" clone-depth="1">
+    <linkfile src="README.md" dest="prebuilts/clang-kernel/.find-ignore" />
+  </project>
 
   <!-- Hardware -->
   <project path="hardware/xiaomi" name="android_hardware_xiaomi" remote="los" />
