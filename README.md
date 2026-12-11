@@ -30,6 +30,9 @@ Changes in the forks on top of upstream a17:
 - libmeminfo (fork of AOSP `platform/system/memory/libmeminfo`): skip the
   missing gpu_mem BPF map. On the 4.19 kernel `gpuMem.bpf` does not load,
   and `BpfMapRO` aborted system_server, so the phone boot looped.
+- bionic (fork of LineageOS `android_bionic`): arm64 syscall stubs branch to
+  `__set_errno_internal` through an unconditional `b`. With `b.hs` (+-1 MiB)
+  linker64 fails to link when built without LTO.
 
 Working copies of the forks: `~/Projects/Android/tulip/repos/device_xiaomi_*`,
 `~/Projects/Android/tulip/repos/android_kernel_xiaomi_sdm660`
