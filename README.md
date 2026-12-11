@@ -27,6 +27,9 @@ Changes in the forks on top of upstream a17:
   `prebuilts/clang-kernel`.
 - tulip: `halcyon_tulip` product renamed to `lineage_tulip`.
 - kernel: unused-code warnings fixed (0 warnings with clang 24).
+- libmeminfo (fork of AOSP `platform/system/memory/libmeminfo`): skip the
+  missing gpu_mem BPF map. On the 4.19 kernel `gpuMem.bpf` does not load,
+  and `BpfMapRO` aborted system_server, so the phone boot looped.
 
 Working copies of the forks: `~/Projects/Android/tulip/repos/device_xiaomi_*`,
 `~/Projects/Android/tulip/repos/android_kernel_xiaomi_sdm660`

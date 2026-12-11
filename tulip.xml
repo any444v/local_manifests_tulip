@@ -45,4 +45,10 @@
 
   <!-- Hardware -->
   <project path="hardware/xiaomi" name="android_hardware_xiaomi" remote="los" />
+
+  <!-- AOSP fixes needed on the 4.19 kernel -->
+  <!-- libmeminfo: skip the missing gpu_mem BPF map instead of aborting
+       system_server (boot loop) -->
+  <remove-project name="platform/system/memory/libmeminfo" />
+  <project path="system/memory/libmeminfo" name="android_system_memory_libmeminfo" remote="any444v" />
 </manifest>
